@@ -5277,16 +5277,21 @@ class NSEApi {
         const otmBenefit = Math.min(otmDistance, baseContractMargin * 0.25);
         const nakedMargin = Math.max(baseContractMargin * 0.65, Math.round(baseContractMargin - otmBenefit));
 
-        const expRatio = marginPct > 30 ? 0.49 : (marginPct > 18 ? 0.40 : 0.25);
-        const exposureMargin = Math.round(nakedMargin * expRatio);
-        const spanMargin = nakedMargin - exposureMargin;
+        const isIndex = ['NIFTY', 'BANKNIFTY', 'FINNIFTY', 'MIDCPNIFTY', 'SENSEX', 'BANKEX', 'NIFTYNXT50'].includes(cleanSym);
+        const notional = futurePrice * lot;
+        const exposureMargin = Math.min(Math.round(nakedMargin * 0.45), Math.round(notional * (isIndex ? 0.02 : 0.035)));
+        const spanMargin = Math.max(0, nakedMargin - exposureMargin);
 
         let hedgedMargin = nakedMargin;
+        let hedgedSpan = spanMargin;
+        let hedgedExposure = exposureMargin;
         let marginSaved = 0;
         let marginSavedPercent = 0;
         if (hedgeStrike) {
             const spreadWidth = Math.abs(strike - hedgeStrike) * lot;
-            hedgedMargin = Math.round(Math.min(nakedMargin, Math.max(spreadWidth, nakedMargin * 0.22)));
+            hedgedSpan = Math.round(Math.min(spanMargin, Math.max(spreadWidth, spanMargin * 0.12)));
+            hedgedExposure = exposureMargin;
+            hedgedMargin = Math.min(nakedMargin, hedgedSpan + hedgedExposure);
             marginSaved = Math.max(0, nakedMargin - hedgedMargin);
             marginSavedPercent = nakedMargin > 0 ? Math.round((marginSaved / nakedMargin) * 100) : 0;
         }
@@ -5296,6 +5301,8 @@ class NSEApi {
             exposure: exposureMargin,
             total: nakedMargin,
             hedgedMargin: hedgedMargin,
+            hedgedSpan: hedgedSpan,
+            hedgedExposure: hedgedExposure,
             marginSaved: marginSaved,
             marginSavedPercent: marginSavedPercent,
             lotSize: lot,

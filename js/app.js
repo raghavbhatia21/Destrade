@@ -5052,43 +5052,43 @@ const App = {
                     </div>
                 </div>
                 
-                <div class="scanner-controls-container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.05)">
+                <div class="scanner-controls-container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.05); max-width:100%; box-sizing:border-box;">
                     <!-- Scanner Controls -->
-                    <div class="scanner-controls-row" style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap">
-                        <select id="scanner-sort-by" onchange="App.applyScannerFilters()" style="background:var(--bg-glass); color:var(--text-bright); border:1px solid rgba(255,255,255,0.2); padding:0.75rem 1rem; border-radius:8px; font-size:0.85rem; cursor:pointer; outline:none">
+                    <div class="scanner-controls-row" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; max-width:100%; box-sizing:border-box;">
+                        <select id="scanner-sort-by" onchange="App.applyScannerFilters()" style="background:var(--bg-glass); color:var(--text-bright); border:1px solid rgba(255,255,255,0.2); padding:0.65rem 0.9rem; border-radius:8px; font-size:0.84rem; cursor:pointer; outline:none; max-width:100%; box-sizing:border-box;">
                             <option value="premium" ${(this.state.scannerSortBy || 'premium') === 'premium' ? 'selected' : ''}>Sort: Most Premium Available (₹)</option>
                             <option value="roi" ${this.state.scannerSortBy === 'roi' ? 'selected' : ''}>Sort: Highest ROI %</option>
                             <option value="margin" ${this.state.scannerSortBy === 'margin' ? 'selected' : ''}>Sort: Lowest Margin Required</option>
                         </select>
-                        <div style="background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.3); padding:0.75rem 1rem; border-radius:8px; font-size:0.85rem; font-weight:700; display:flex; align-items:center; gap:6px">
+                        <div style="background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.3); padding:0.65rem 0.9rem; border-radius:8px; font-size:0.82rem; font-weight:700; display:flex; align-items:center; gap:6px; max-width:100%; box-sizing:border-box;">
                             <i class="fas fa-check-circle"></i> Official Zerodha SPAN API
                         </div>
-                        <select id="scanner-expiry-mode" style="background:var(--bg-glass); color:var(--text-bright); border:1px solid rgba(255,255,255,0.2); padding:0.75rem 1rem; border-radius:8px; font-size:0.85rem; cursor:pointer; outline:none">
+                        <select id="scanner-expiry-mode" style="background:var(--bg-glass); color:var(--text-bright); border:1px solid rgba(255,255,255,0.2); padding:0.65rem 0.9rem; border-radius:8px; font-size:0.84rem; cursor:pointer; outline:none; max-width:100%; box-sizing:border-box;">
                             <option value="current" ${this.state.scannerExpiryMode === 'current' ? 'selected' : ''}>Current Expiry (Near Month)</option>
                             <option value="next" ${this.state.scannerExpiryMode === 'next' ? 'selected' : ''}>Next Expiry (Next Month)</option>
                             <option value="far" ${this.state.scannerExpiryMode === 'far' ? 'selected' : ''}>Far Expiry (Far Month)</option>
                         </select>
-                        <button class="btn chart-action-btn" id="btn-run-scanner" onclick="App.runTradeScanner(true)" style="background:var(--primary); color:white; padding:0.8rem 1.5rem">
+                        <button class="btn chart-action-btn" id="btn-run-scanner" onclick="App.runTradeScanner(true)" style="background:var(--primary); color:white; padding:0.7rem 1.25rem; max-width:100%; box-sizing:border-box;">
                             <i class="fas fa-play"></i> Start Full Scan
                         </button>
                     </div>
 
                     <!-- Dynamic Filters Input panel -->
-                    <div class="scanner-filters-row" style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap">
+                    <div class="scanner-filters-row" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; max-width:100%; box-sizing:border-box;">
                         <!-- Capital Range Inputs -->
-                        <div style="display:flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:0.45rem 0.8rem; border-radius:8px">
-                            <label style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0">Capital Range: ₹</label>
-                            <input type="number" id="scanner-capital-min" placeholder="Min" value="${this.state.scannerCapitalMin || ''}" oninput="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.85rem; width:80px; outline:none; text-align:center">
-                            <span style="color:var(--text-muted); font-size:0.8rem">to</span>
-                            <input type="number" id="scanner-capital-max" placeholder="Max" value="${this.state.scannerCapitalMax || ''}" oninput="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.85rem; width:80px; outline:none; text-align:center">
+                        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:0.45rem 0.75rem; border-radius:8px; max-width:100%; box-sizing:border-box;">
+                            <label style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0">Capital: ₹</label>
+                            <input type="number" id="scanner-capital-min" placeholder="Min" value="${this.state.scannerCapitalMin || ''}" oninput="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.84rem; width:70px; outline:none; text-align:center">
+                            <span style="color:var(--text-muted); font-size:0.78rem">to</span>
+                            <input type="number" id="scanner-capital-max" placeholder="Max" value="${this.state.scannerCapitalMax || ''}" oninput="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.84rem; width:70px; outline:none; text-align:center">
                         </div>
                         
                         <!-- OTM Selector -->
-                        <div style="display:flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:0.45rem 0.8rem; border-radius:8px">
-                            <label style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0">OTM Range:</label>
-                            <input type="number" id="scanner-otm-min" placeholder="Min %" value="${this.state.scannerOtmMin}" onchange="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.85rem; width:45px; outline:none; text-align:center">%
-                            <span style="color:var(--text-muted); font-size:0.8rem">to</span>
-                            <input type="number" id="scanner-otm-max" placeholder="Max %" value="${this.state.scannerOtmMax}" onchange="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.85rem; width:45px; outline:none; text-align:center">%
+                        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); padding:0.45rem 0.75rem; border-radius:8px; max-width:100%; box-sizing:border-box;">
+                            <label style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0">OTM:</label>
+                            <input type="number" id="scanner-otm-min" placeholder="Min %" value="${this.state.scannerOtmMin}" onchange="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.84rem; width:42px; outline:none; text-align:center">%
+                            <span style="color:var(--text-muted); font-size:0.78rem">to</span>
+                            <input type="number" id="scanner-otm-max" placeholder="Max %" value="${this.state.scannerOtmMax}" onchange="App.applyScannerFilters()" style="background:transparent; border:none; color:var(--text-bright); font-size:0.84rem; width:42px; outline:none; text-align:center">%
                         </div>
                     </div>
                 </div>
@@ -5455,141 +5455,153 @@ const App = {
             const emptyMsg = `<div class="card glass" style="padding:2rem;text-align:center;color:var(--text-muted)">No liquid ${title || 'options'} matched (requires live Bid/Ask orderbook depth &ge; 1 lot).</div>`;
             if (data.length === 0) return emptyMsg;
 
-            return `
-                ${title ? `<div style="padding: 1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:0.75rem">
+            const headerBar = title ? `
+                <div style="padding: 1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); display:flex; align-items:center; flex-wrap:wrap; gap:0.6rem">
                     <i class="fas ${isSell ? (title.includes('Call') ? 'fa-arrow-down' : 'fa-arrow-up') : 'fa-bolt'}" style="color:${isSell ? (title.includes('Call') ? 'var(--down)' : 'var(--up)') : 'var(--primary)'}"></i>
-                    <b style="font-size:0.9rem; letter-spacing:0.05em; text-transform:uppercase">${title}</b>
-                    <span style="margin-left:auto; font-size:0.75rem; color:var(--text-muted)">Showing Top ${data.length} High-Yield Contracts</span>
-                </div>` : ''}
-                <div style="overflow-x:auto">
-                    <table class="pro-table" style="width:100%; text-align:left; font-size:0.85rem">
-                        <thead>
-                            <tr>
-                                <th>Symbol</th>
-                                <th>Expiry</th>
-                                <th>${isSell ? 'Option Contract (Most Premium)' : 'Action'}</th>
-                                ${isSell ? '' : '<th>Strike</th>'}
-                                <th>Lot</th>
-                                <th>${isSell ? 'Available Premium' : 'Premium'}</th>
-                                <th>${isSell ? 'Total Margin Required (SPAN + Exp)' : 'Est. Margin'}</th>
-                                <th>${isSell ? 'Est. ROI (on Total Margin)' : 'Price Chg %'}</th>
-                                ${isSell ? '<th>Hedge Option (If Required)</th>' : '<th>Score</th>'}
-                                <th style="text-align:center">${isSell ? 'Action' : 'Share'}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${data.map(d => `
-                                <tr style="cursor:pointer" onclick="App.showOptionChain('${d.symbol}', '${d.expiry || ''}')">
-                                    <td>
-                                        <b>${d.symbol}</b> <span style="color:var(--text-muted);font-size:0.75rem">(Spot: ${d.spot.toFixed(1)})</span>
-                                        ${isSell ? `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px">${d.otmPercent ? `${d.otmPercent > 0 ? '+' : ''}${d.otmPercent.toFixed(1)}% OTM` : ''}</div>` : ''}
-                                    </td>
-                                    <td class="mono" style="color:var(--primary); font-size:0.75rem">${d.expiry || '---'}</td>
-                                    ${isSell ? `
-                                        <td>
-                                            <div style="display:flex; align-items:center; gap:6px">
-                                                <span class="tag ${d.type === 'CE' ? 'tag-bearish' : 'tag-bullish'}" style="font-size:0.75rem; font-weight:700">SELL ${d.type}</span>
-                                                <b class="mono" style="color:var(--text-bright); font-size:0.95rem">${d.strike}</b>
+                    <b style="font-size:0.88rem; letter-spacing:0.04em; text-transform:uppercase">${title}</b>
+                    <span style="margin-left:auto; font-size:0.75rem; color:var(--text-muted)">Top ${data.length} Contracts</span>
+                </div>` : '';
+
+            if (isSell) {
+                return `
+                    ${headerBar}
+                    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0.9rem; padding: 1rem; box-sizing: border-box;">
+                        ${data.map(d => {
+                            const nakedM = Math.round(d.nakedMargin || d.margin?.total || 0);
+                            const hedgedM = Math.round(d.hedgedMargin || d.margin?.total || 0);
+                            const grossP = Math.round(d.grossPremium || (d.premium * d.lotSize));
+                            const netC = Math.round(d.netCredit || (grossP - ((d.hedgePremium || 0) * d.lotSize)));
+                            const isCe = d.type === 'CE';
+
+                            return `
+                                <div onclick="App.showOptionChain('${d.symbol}', '${d.expiry || ''}')" style="cursor:pointer; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem; box-sizing:border-box; min-width:0; transition:border-color 0.18s;"
+                                     onmouseover="this.style.borderColor='rgba(56,189,248,0.4)'"
+                                     onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                                    
+                                    <!-- Top Row: Symbol + Expiry + Sell Strike -->
+                                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap;">
+                                        <div style="min-width:0;">
+                                            <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                                                <b style="font-size:1rem; color:#f8fafc;">${d.symbol}</b>
+                                                <span style="font-size:0.72rem; color:var(--text-muted);">Spot ₹${d.spot.toFixed(1)}</span>
                                             </div>
-                                            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px">
-                                                Bid: <span class="mono" style="color:#10b981; font-weight:700">₹${Number(d.premium).toFixed(2)}</span>
-                                                ${d.bidQty ? `<span style="font-size:0.65rem; color:var(--text-muted)"> (Qty: ${d.bidQty.toLocaleString()})</span>` : ''}
+                                            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">
+                                                <span style="color:var(--primary); font-family:var(--font-mono)">${d.expiry || '---'}</span>
+                                                • ${d.otmPercent ? `+${Math.abs(d.otmPercent).toFixed(1)}% OTM` : ''} • Lot <b style="color:#f8fafc">${d.lotSize}</b>
                                             </div>
-                                        </td>
-                                    ` : `
-                                        <td class="${d.type === 'CE' ? 'up' : 'down'}">
-                                            <span class="tag ${d.type === 'CE' ? 'tag-bullish' : 'tag-bearish'}">BUY ${d.type}</span>
-                                        </td>
-                                        <td class="mono" style="color:var(--primary)">${d.strike}</td>
-                                    `}
-                                    <td class="mono" style="color:var(--text-muted)">${d.lotSize}</td>
-                                    ${isSell ? `
-                                        <td class="mono">
-                                            <div style="font-weight:700; color:var(--up); font-size:0.95rem">₹${Math.round(d.grossPremium || (d.premium * d.lotSize)).toLocaleString()}</div>
-                                            <div style="font-size:0.7rem; color:var(--text-muted)">₹${Number(d.premium).toFixed(2)} / share</div>
-                                        </td>
-                                        <td class="mono">
-                                            ${(d.nakedMargin || d.margin?.total) ? `
-                                                <div style="font-weight:700; color:var(--text-bright); font-size:0.95rem">₹${Math.round(d.nakedMargin || d.margin?.total || 0).toLocaleString()}</div>
-                                                <div style="font-size:0.68rem; color:#10b981; font-weight:700; margin-top:2px; display:flex; align-items:center; gap:3px">
-                                                    <i class="fas fa-check-circle"></i> ${d.margin?.modelName || 'Official Zerodha SPAN'}
-                                                </div>
-                                                <div style="font-size:0.65rem; color:var(--text-muted); margin-top:1px">
-                                                    SPAN: ₹${Math.round(d.margin?.nakedSpan || d.margin?.span || 0).toLocaleString()} + Exp: ₹${Math.round(d.margin?.nakedExposure || d.margin?.exposure || 0).toLocaleString()}
-                                                </div>
+                                        </div>
+                                        <div style="text-align:right;">
+                                            <div style="display:inline-flex; align-items:center; gap:5px;">
+                                                <span class="tag ${isCe ? 'tag-bearish' : 'tag-bullish'}" style="font-size:0.7rem; font-weight:800;">SELL ${d.type}</span>
+                                                <b class="mono" style="color:#f8fafc; font-size:0.98rem;">${d.strike}</b>
+                                            </div>
+                                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
+                                                Bid <span class="mono" style="color:#10b981; font-weight:700">₹${Number(d.premium).toFixed(2)}</span>
+                                                ${d.bidQty ? `<span style="font-size:0.64rem;"> (${d.bidQty.toLocaleString()})</span>` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Metrics Grid: Premium | Naked Margin | Naked ROI -->
+                                    <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:0.5rem; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:0.6rem 0.7rem; align-items:center;">
+                                        <div style="min-width:0;">
+                                            <div style="font-size:0.62rem; color:var(--text-muted); text-transform:uppercase;">Gross Premium</div>
+                                            <div class="mono" style="font-weight:800; color:#10b981; font-size:0.95rem;">₹${grossP.toLocaleString()}</div>
+                                            <div style="font-size:0.64rem; color:var(--text-muted);">₹${Number(d.premium).toFixed(2)}/sh</div>
+                                        </div>
+                                        <div style="min-width:0;">
+                                            <div style="font-size:0.62rem; color:var(--text-muted); text-transform:uppercase;">Naked Margin</div>
+                                            ${nakedM > 0 ? `
+                                                <div class="mono" style="font-weight:700; color:#f8fafc; font-size:0.9rem;">₹${nakedM.toLocaleString()}</div>
+                                                <div style="font-size:0.6rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">SPAN ₹${Math.round(d.margin?.nakedSpan || d.margin?.span || 0).toLocaleString()} + Exp ₹${Math.round(d.margin?.nakedExposure || d.margin?.exposure || 0).toLocaleString()}</div>
                                             ` : `
-                                                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:2px"><i class="fas fa-clock"></i> Not Fetched</div>
-                                                <button class="chart-action-btn" onclick="event.stopPropagation(); App.fetchLiveMarginForCard('${d.symbol}', ${d.strike}, '${d.type}', ${d.lotSize}, '${d.expiry || ''}', ${d.hedgeStrike || 0}, ${d.premium}, ${d.hedgePremium || 0}, this, ${d.spot || 0})" style="padding:2px 8px; font-size:0.68rem; background:rgba(59,130,246,0.15); color:#60a5fa; border:1px solid rgba(59,130,246,0.3); border-radius:4px">
-                                                    <i class="fas fa-bolt"></i> Fetch Zerodha
+                                                <button class="chart-action-btn" onclick="event.stopPropagation(); App.fetchLiveMarginForCard('${d.symbol}', ${d.strike}, '${d.type}', ${d.lotSize}, '${d.expiry || ''}', ${d.hedgeStrike || 0}, ${d.premium}, ${d.hedgePremium || 0}, this, ${d.spot || 0})" style="padding:2px 7px; font-size:0.68rem; background:rgba(59,130,246,0.15); color:#60a5fa; border:1px solid rgba(59,130,246,0.3); border-radius:4px; margin-top:2px;">
+                                                    <i class="fas fa-bolt"></i> Fetch
                                                 </button>
                                             `}
-                                        </td>
-                                        <td>
-                                            ${(d.nakedMargin || d.margin?.total) ? `
-                                                <span class="tag" style="background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); font-weight:700; font-size:0.85rem">+${(d.nakedRoi || 0).toFixed(1)}%</span>
-                                                <div style="font-size:0.65rem; color:var(--text-muted); margin-top:2px">Naked Yield</div>
-                                            ` : `
-                                                <span style="color:var(--text-muted); font-size:0.85rem">--</span>
-                                            `}
-                                        </td>
-                                        <td>
-                                            ${d.hedgeStrike ? `
-                                                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:0.45rem 0.65rem; font-size:0.75rem; min-width:185px">
-                                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:3px">
-                                                        <span style="display:inline-flex; align-items:center; gap:4px">
-                                                            <span class="tag" style="background:rgba(16,185,129,0.2); color:#10b981; font-weight:700; font-size:0.6rem; padding:1px 5px">BUY HEDGE</span>
-                                                            <b class="mono" style="color:var(--text-bright)">${d.hedgeStrike} ${d.type}</b>
-                                                        </span>
-                                                        <span class="mono" style="color:#ef4444; font-weight:600">@ Ask ₹${Number(d.hedgePremium).toFixed(2)}</span>
-                                                    </div>
-                                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3px">
-                                                        <span style="color:var(--text-muted); font-size:0.7rem">Hedged Total Margin:</span>
-                                                        <span class="mono" style="color:var(--text-bright); font-weight:600">
-                                                            ${d.isLiveZerodha && d.hedgedMargin ? `₹${Math.round(d.hedgedMargin).toLocaleString()}` : `<span style="color:var(--text-muted); font-size:0.75rem">Pending</span>`}
-                                                        </span>
-                                                    </div>
-                                                    ${(d.margin?.hedgedSpan || d.margin?.span) ? `
-                                                        <div style="font-size:0.62rem; color:var(--text-muted); text-align:right">
-                                                            SPAN: ₹${Math.round(d.margin.hedgedSpan || d.margin.span).toLocaleString()} + Exp: ₹${Math.round(d.margin.hedgedExposure || d.margin.exposure).toLocaleString()}
-                                                        </div>
-                                                    ` : ''}
-                                                    ${d.marginSavedPercent > 0 ? `
-                                                        <div style="color:#10b981; font-size:0.68rem; font-weight:600; text-align:right">
-                                                            Save ${d.marginSavedPercent}% (₹${Math.round(d.marginSaved || 0).toLocaleString()})
-                                                        </div>
-                                                    ` : ''}
-                                                    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed rgba(255,255,255,0.08); margin-top:3px; padding-top:3px">
-                                                        <span style="color:var(--text-muted); font-size:0.7rem">Net Credit:</span>
-                                                        <span class="mono" style="color:var(--up); font-weight:700">₹${Math.round(d.netCredit || (d.grossPremium - (d.hedgePremium * d.lotSize))).toLocaleString()} <span style="font-size:0.65rem; color:var(--primary)">(+${(d.hedgedRoi || 0).toFixed(1)}%)</span></span>
-                                                    </div>
+                                        </div>
+                                        <div style="text-align:right;">
+                                            ${nakedM > 0 ? `
+                                                <span class="tag" style="background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); font-weight:800; font-size:0.8rem;">+${(d.nakedRoi || 0).toFixed(1)}%</span>
+                                                <div style="font-size:0.6rem; color:var(--text-muted); margin-top:2px;">Naked ROI</div>
+                                            ` : `<span style="color:var(--text-muted)">--</span>`}
+                                        </div>
+                                    </div>
+
+                                    <!-- Hedge Box -->
+                                    ${d.hedgeStrike ? `
+                                        <div style="background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.07); border-radius:8px; padding:0.55rem 0.7rem; font-size:0.74rem;">
+                                            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:4px;">
+                                                <span style="display:inline-flex; align-items:center; gap:4px;">
+                                                    <span class="tag" style="background:rgba(16,185,129,0.2); color:#10b981; font-weight:700; font-size:0.58rem; padding:1px 5px">BUY HEDGE</span>
+                                                    <b class="mono" style="color:#f8fafc">${d.hedgeStrike} ${d.type}</b>
+                                                </span>
+                                                <span class="mono" style="color:#ef4444; font-weight:700">@ Ask ₹${Number(d.hedgePremium).toFixed(2)}</span>
+                                            </div>
+                                            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                                                <span style="color:var(--text-muted); font-size:0.7rem;">Hedged Margin:</span>
+                                                <span class="mono" style="color:#f8fafc; font-weight:700;">
+                                                    ${d.isLiveZerodha && hedgedM ? `₹${hedgedM.toLocaleString()}` : `<span style="color:var(--text-muted)">Pending</span>`}
+                                                    ${d.marginSavedPercent > 0 ? `<span style="color:#10b981; font-size:0.66rem; margin-left:4px">(-${d.marginSavedPercent}%)</span>` : ''}
+                                                </span>
+                                            </div>
+                                            ${(d.margin?.hedgedSpan || d.margin?.span) ? `
+                                                <div style="font-size:0.61rem; color:var(--text-muted); text-align:right;">
+                                                    SPAN ₹${Math.round(d.margin.hedgedSpan || d.margin.span).toLocaleString()} + Exp ₹${Math.round(d.margin.hedgedExposure || d.margin.exposure).toLocaleString()}
                                                 </div>
-                                            ` : `
-                                                <span style="color:var(--text-muted); font-size:0.75rem"><i class="fas fa-minus-circle"></i> Naked Only</span>
-                                            `}
-                                        </td>
-                                        <td style="text-align:center; white-space:nowrap">
-                                            <button class="chart-action-btn" onclick="event.stopPropagation(); App.openTradeDetailsModal('${d.symbol}', '${d.type}', ${d.strike}, ${d.hedgeStrike || 0}, ${parseFloat(d.premium).toFixed(2)}, ${parseFloat(d.hedgePremium || 0).toFixed(2)}, ${d.lotSize}, ${Math.round(d.nakedMargin || d.margin?.total || 0)}, ${Math.round(d.hedgedMargin || d.margin?.total || 0)}, ${Math.round(d.grossPremium || (d.premium * d.lotSize))}, ${Math.round(d.netCredit || (d.grossPremium - (d.hedgePremium * d.lotSize)))}, ${(d.nakedRoi || 0).toFixed(1)}, ${(d.hedgedRoi || 0).toFixed(1)}, '${d.expiry || ''}')" style="padding:0.4rem 0.75rem; background:rgba(59,130,246,0.2); color:#60a5fa; border:1px solid rgba(59,130,246,0.4); border-radius:6px; font-weight:600; margin-right:4px" title="Trade / Hedge Details">
-                                                <i class="fas fa-bolt"></i> Trade / Hedge
-                                            </button>
-                                            <button class="chart-action-btn" onclick="event.stopPropagation(); App.shareTradeRecommendationSignal('${d.symbol}', '${d.type}', ${d.strike}, ${d.hedgeStrike || 0}, ${parseFloat(d.premium).toFixed(2)}, ${parseFloat(d.hedgePremium || 0).toFixed(2)}, ${d.lotSize}, ${Math.round(d.nakedMargin || d.margin?.total || 0)}, ${Math.round(d.hedgedMargin || d.margin?.total || 0)}, ${Math.round(d.grossPremium || (d.premium * d.lotSize))}, ${Math.round(d.netCredit || (d.grossPremium - (d.hedgePremium * d.lotSize)))}, ${(d.nakedRoi || 0).toFixed(1)}, ${(d.hedgedRoi || 0).toFixed(1)}, '${d.expiry || ''}')" style="padding:0.4rem 0.65rem; background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); border-radius:6px" title="Share Signal">
-                                                <i class="fas fa-share-alt"></i>
-                                            </button>
-                                        </td>
+                                            ` : ''}
+                                            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed rgba(255,255,255,0.08); margin-top:4px; padding-top:4px;">
+                                                <span style="color:var(--text-muted); font-size:0.7rem;">Net Credit:</span>
+                                                <span class="mono" style="color:var(--up); font-weight:800;">₹${netC.toLocaleString()} <span style="font-size:0.66rem; color:var(--primary)">(+${(d.hedgedRoi || 0).toFixed(1)}% ROI)</span></span>
+                                            </div>
+                                        </div>
                                     ` : `
-                                        <td class="mono">₹${parseFloat(d.premium).toFixed(2)}</td>
-                                        <td class="mono" style="color:var(--text-muted)">₹${Math.round(d.margin).toLocaleString()}</td>
-                                        <td class="up mono">+${d.pChange.toFixed(1)}%</td>
-                                        <td class="mono" style="color:var(--primary); font-weight:bold">${d.score.toFixed(1)}</td>
-                                        <td style="text-align:center">
-                                            <button class="chart-action-btn" onclick="event.stopPropagation(); App.shareTradeSignal('${d.symbol}', '${d.type}', ${d.strike}, ${parseFloat(d.premium).toFixed(2)}, ${Math.round(d.margin?.total || d.margin || 0)}, ${(d.score || 0).toFixed(1)})" style="padding:0.3rem 0.6rem; background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3)" title="Share Trade Signal">
-                                                <i class="fas fa-share-alt"></i>
-                                            </button>
-                                        </td>
+                                        <div style="font-size:0.72rem; color:var(--text-muted); padding:0.35rem 0.6rem; background:rgba(255,255,255,0.02); border-radius:6px;">
+                                            <i class="fas fa-minus-circle"></i> Naked Only (no liquid OTM hedge)
+                                        </div>
                                     `}
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
+
+                                    <!-- Actions -->
+                                    <div style="display:flex; gap:0.5rem;">
+                                        <button class="chart-action-btn" onclick="event.stopPropagation(); App.openTradeDetailsModal('${d.symbol}', '${d.type}', ${d.strike}, ${d.hedgeStrike || 0}, ${parseFloat(d.premium).toFixed(2)}, ${parseFloat(d.hedgePremium || 0).toFixed(2)}, ${d.lotSize}, ${nakedM}, ${hedgedM}, ${grossP}, ${netC}, ${(d.nakedRoi || 0).toFixed(1)}, ${(d.hedgedRoi || 0).toFixed(1)}, '${d.expiry || ''}')" style="flex:1; padding:0.5rem 0.75rem; background:rgba(59,130,246,0.2); color:#60a5fa; border:1px solid rgba(59,130,246,0.4); border-radius:6px; font-weight:600; font-size:0.78rem; display:flex; align-items:center; justify-content:center; gap:0.35rem;">
+                                            <i class="fas fa-bolt"></i> Trade / Hedge
+                                        </button>
+                                        <button class="chart-action-btn" onclick="event.stopPropagation(); App.shareTradeRecommendationSignal('${d.symbol}', '${d.type}', ${d.strike}, ${d.hedgeStrike || 0}, ${parseFloat(d.premium).toFixed(2)}, ${parseFloat(d.hedgePremium || 0).toFixed(2)}, ${d.lotSize}, ${nakedM}, ${hedgedM}, ${grossP}, ${netC}, ${(d.nakedRoi || 0).toFixed(1)}, ${(d.hedgedRoi || 0).toFixed(1)}, '${d.expiry || ''}')" style="padding:0.5rem 0.75rem; background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); border-radius:6px; font-size:0.78rem;" title="Share Signal">
+                                            <i class="fas fa-share-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            return `
+                ${headerBar}
+                <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.85rem; padding: 1rem; box-sizing: border-box;">
+                    ${data.map(d => `
+                        <div onclick="App.showOptionChain('${d.symbol}', '${d.expiry || ''}')" style="cursor:pointer; background:rgba(15,23,42,0.55); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:0.9rem; display:flex; flex-direction:column; gap:0.55rem; box-sizing:border-box; min-width:0;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                                <div>
+                                    <b style="color:#f8fafc; font-size:0.95rem;">${d.symbol}</b>
+                                    <span style="font-size:0.72rem; color:var(--text-muted); margin-left:4px;">₹${d.spot.toFixed(1)}</span>
+                                </div>
+                                <span class="tag ${d.type === 'CE' ? 'tag-bullish' : 'tag-bearish'}" style="font-size:0.7rem; font-weight:700;">BUY ${d.type} ${d.strike}</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted);">
+                                <span>Prem: <b class="mono" style="color:#f8fafc">₹${parseFloat(d.premium).toFixed(2)}</b></span>
+                                <span>Lot: <b class="mono" style="color:#f8fafc">${d.lotSize}</b></span>
+                                <span class="up mono">+${d.pChange.toFixed(1)}%</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.06); padding-top:0.5rem;">
+                                <span style="font-size:0.74rem; color:var(--text-muted);">Est. Cap: <b class="mono" style="color:#f8fafc">₹${Math.round(d.margin).toLocaleString()}</b> • Score: <b style="color:var(--primary)">${d.score.toFixed(1)}</b></span>
+                                <button class="chart-action-btn" onclick="event.stopPropagation(); App.shareTradeSignal('${d.symbol}', '${d.type}', ${d.strike}, ${parseFloat(d.premium).toFixed(2)}, ${Math.round(d.margin?.total || d.margin || 0)}, ${(d.score || 0).toFixed(1)})" style="padding:0.3rem 0.6rem; background:rgba(16,185,129,0.15); color:#10b981; border:1px solid rgba(16,185,129,0.3); border-radius:6px;" title="Share Trade Signal">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
                 </div>
             `;
         };
@@ -5941,7 +5953,7 @@ const App = {
                 </span>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem;">
                 ${list.map((c, idx) => {
                     const isCe = c.type === 'CE';
                     const typeColor = isCe ? '#10b981' : '#ef4444';

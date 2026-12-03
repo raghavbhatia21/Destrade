@@ -5167,8 +5167,11 @@ const App = {
         if (progCont) progCont.style.display = 'block';
         if (resultsBox) resultsBox.style.display = 'none';
 
-        // Pre-fetch Screener Data to populate fnoSymbols if missing
-        if (!window.nseApi.fnoSymbols || window.nseApi.fnoSymbols.length === 0) {
+        // Sync live F&O symbols (auto-adds new listings and removes renamed/deprecated ones)
+        if (typeof window.nseApi.syncDynamicFnoSymbols === 'function') {
+            if (sStatus) sStatus.textContent = "Syncing active F&O universe...";
+            await window.nseApi.syncDynamicFnoSymbols();
+        } else if (!window.nseApi.fnoSymbols || window.nseApi.fnoSymbols.length === 0) {
             await window.nseApi.getScreenerData();
         }
 

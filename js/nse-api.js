@@ -18,13 +18,137 @@ class NSEApi {
         this.isCapacitor = isCapacitor;
         this._cache = new Map();
         this._cacheTTL = 800; // 0.8s cache TTL for 1s real-time streaming
-        this.fnoSymbols = ["360ONE","ABB","ABCAPITAL","ADANIENSOL","ADANIENT","ADANIGREEN","ADANIPORTS","ADANIPOWER","ALKEM","AMBER","AMBUJACEM","ANGELONE","APLAPOLLO","APOLLOHOSP","ASHOKLEY","ASIANPAINT","ASTRAL","ATHERENERG","AUBANK","AUROPHARMA","AXISBANK","BAJAJ-AUTO","BAJAJFINSV","BAJAJHLDNG","BAJFINANCE","BANDHANBNK","BANKBARODA","BANKINDIA","BANKNIFTY","BDL","BEL","BHARATFORG","BHARTIARTL","BHEL","BIOCON","BLUESTARCO","BOSCHLTD","BPCL","BRITANNIA","BSE","CAMS","CANBK","CDSL","CGPOWER","CHOLAFIN","CIPLA","COALINDIA","COCHINSHIP","COFORGE","COLPAL","CONCOR","CROMPTON","CUMMINSIND","DABUR","DELHIVERY","DIVISLAB","DIXON","DLF","DMART","DRREDDY","EICHERMOT","ETERNAL","FEDERALBNK","FINNIFTY","FORCEMOT","FORTIS","GAIL","GLENMARK","GMRAIRPORT","GODFRYPHLP","GODREJCP","GODREJPROP","GRASIM","GVT&D","HAL","HAVELLS","HCLTECH","HDFCAMC","HDFCBANK","HDFCLIFE","HEROMOTOCO","HINDALCO","HINDPETRO","HINDUNILVR","HINDZINC","HYUNDAI","ICICIBANK","ICICIGI","ICICIPRULI","IDEA","IDFCFIRSTB","IEX","INDHOTEL","INDIANB","INDIGO","INDUSINDBK","INDUSTOWER","INFY","INOXWIND","IOC","IREDA","IRFC","ITC","JINDALSTEL","JIOFIN","JSWENERGY","JSWSTEEL","JUBLFOOD","KALYANKJIL","KAYNES","KEI","KFINTECH","KOTAKBANK","KPITTECH","LAURUSLABS","LICHSGFIN","LICI","LODHA","LT","LTF","LTM","LUPIN","M&M","MAHABANK","MANAPPURAM","MANKIND","MARICO","MARUTI","MAXHEALTH","MAZDOCK","MCX","MFSL","MIDCPNIFTY","MOTHERSON","MOTILALOFS","MPHASIS","MUTHOOTFIN","NAM-INDIA","NATIONALUM","NAUKRI","NBCC","NESTLEIND","NHPC","NIFTY","NIFTYNXT50","NMDC","NTPC","NYKAA","OBEROIRLTY","OFSS","OIL","ONGC","PAGEIND","PATANJALI","PAYTM","PERSISTENT","PETRONET","PFC","PGEL","PHOENIXLTD","PIDILITIND","PIIND","PNB","PNBHOUSING","POLICYBZR","POLYCAB","POWERGRID","POWERINDIA","PREMIERENE","PRESTIGE","RADICO","RBLBANK","RECLTD","RELIANCE","RVNL","SAGILITY","SAIL","SBICARD","SBILIFE","SBIN","SHREECEM","SHRIRAMFIN","SIEMENS","SOLARINDS","SONACOMS","SRF","SUNPHARMA","SUPREMEIND","SUZLON","SWIGGY","TATACONSUM","TATAELXSI","TATAPOWER","TATASTEEL","TCS","TECHM","TIINDIA","TITAN","TMPV","TORNTPHARM","TRENT","TVSMOTOR","ULTRACEMCO","UNIONBANK","UNITDSPR","UNOMINDA","UPL","VBL","VEDL","VMM","VOLTAS","WAAREEENER","WIPRO","YESBANK","ZYDUSLIFE"];
+        this.fnoSymbols = ["360ONE","ABB","ABCAPITAL","ACUTAAS","ADANIENSOL","ADANIENT","ADANIGREEN","ADANIPORTS","ADANIPOWER","ALKEM","AMBER","AMBUJACEM","ANANDRATHI","ANGELONE","APARINDS","APLAPOLLO","APOLLOHOSP","ASHOKLEY","ASIANPAINT","ASTRAL","ATHERENERG","AUBANK","AUROPHARMA","AXISBANK","BAJAJ-AUTO","BAJAJFINSV","BAJAJHLDNG","BAJFINANCE","BANDHANBNK","BANKBARODA","BANKINDIA","BANKNIFTY","BDL","BEL","BHARATFORG","BHARTIARTL","BHEL","BIOCON","BLUESTARCO","BOSCHLTD","BPCL","BRITANNIA","BSE","CAMS","CANBK","CDSL","CGPOWER","CHOLAFIN","CIPLA","COALINDIA","COCHINSHIP","COFORGE","COLPAL","CONCOR","COROMANDEL","CROMPTON","CUB","CUMMINSIND","DABUR","DATAPATTNS","DELHIVERY","DIVISLAB","DIXON","DLF","DMART","DRREDDY","EICHERMOT","ENRIN","ETERNAL","FEDERALBNK","FINNIFTY","FORCEMOT","FORTIS","GAIL","GLENMARK","GMRAIRPORT","GODFRYPHLP","GODREJCP","GODREJPROP","GRASIM","GVT&D","HAL","HAVELLS","HCLTECH","HDFCAMC","HDFCBANK","HDFCLIFE","HEROMOTOCO","HINDALCO","HINDPETRO","HINDUNILVR","HINDZINC","HYUNDAI","ICICIBANK","ICICIGI","ICICILIFE","IDEA","IDFCFIRSTB","IEX","INDHOTEL","INDIANB","INDIGO","INDUSINDBK","INDUSTOWER","INFY","INOXWIND","IOC","IREDA","IRFC","ITC","JINDALSTEL","JIOFIN","JSWENERGY","JSWSTEEL","JUBLFOOD","KALYANKJIL","KARURVYSYA","KAYNES","KEI","KFINTECH","KOTAKBANK","KPITTECH","LAURUSLABS","LICHSGFIN","LICI","LODHA","LT","LTF","LTM","LUPIN","M&M","MAHABANK","MANAPPURAM","MANKIND","MARICO","MARUTI","MAXHEALTH","MAZDOCK","MCX","MFSL","MIDCPNIFTY","MOTHERSON","MOTILALOFS","MPHASIS","MUTHOOTFIN","NAM-INDIA","NATIONALUM","NAUKRI","NAVINFLUOR","NBCC","NESTLEIND","NHPC","NIFTY","NIFTYNXT50","NMDC","NTPC","NYKAA","OBEROIRLTY","OFSS","OIL","ONGC","PAGEIND","PATANJALI","PAYTM","PERSISTENT","PETRONET","PFC","PGEL","PHOENIXLTD","PIDILITIND","PIIND","PNB","PNBHOUSING","POLICYBZR","POLYCAB","POWERGRID","POWERINDIA","PREMIERENE","PRESTIGE","RADICO","RBLBANK","RECLTD","RELIANCE","RVNL","SAGILITY","SAIL","SBICARD","SBILIFE","SBIN","SHREECEM","SHRIRAMFIN","SIEMENS","SOLARINDS","SONACOMS","SRF","SUNPHARMA","SUPREMEIND","SUZLON","SWIGGY","SYRMA","TATACONSUM","TATAELXSI","TATAPOWER","TATASTEEL","TCS","TECHM","TIINDIA","TITAN","TMPV","TORNTPHARM","TRENT","TVSMOTOR","UJJIVANSFB","ULTRACEMCO","UNIONBANK","UNITDSPR","UNOMINDA","UPL","VBL","VEDL","VMM","VOLTAS","WAAREEENER","WIPRO","YESBANK","ZYDUSLIFE"];
         this.proxyDetails = { status: 'Checking...', lastError: null };
         this.dynamicSlugMap = new Map();
+        this._dynamicLotMap = new Map();
+        this._fnoMissCounts = {};
+        this._loadDynamicFnoCache();
         this.config = {
             source: 'groww', // 'nse' or 'groww'
             preferGrowwForOptionChain: true
         };
+    }
+
+    _loadDynamicFnoCache() {
+        try {
+            if (typeof localStorage === 'undefined') return;
+            const raw = localStorage.getItem('destrade_dynamic_fno_v1');
+            if (!raw) return;
+            const cached = JSON.parse(raw);
+            if (Array.isArray(cached.symbols) && cached.symbols.length > 50) {
+                this.fnoSymbols = cached.symbols;
+            }
+            if (cached.slugs && typeof cached.slugs === 'object') {
+                Object.entries(cached.slugs).forEach(([k, v]) => this.dynamicSlugMap.set(k, v));
+            }
+            if (cached.lots && typeof cached.lots === 'object') {
+                Object.entries(cached.lots).forEach(([k, v]) => {
+                    if (v > 0) this._dynamicLotMap.set(k, v);
+                });
+            }
+            if (cached.missCounts && typeof cached.missCounts === 'object') {
+                this._fnoMissCounts = cached.missCounts;
+            }
+            this._lastFnoSync = cached.updatedAt || 0;
+        } catch (e) {}
+    }
+
+    _saveDynamicFnoCache() {
+        try {
+            if (typeof localStorage === 'undefined') return;
+            localStorage.setItem('destrade_dynamic_fno_v1', JSON.stringify({
+                symbols: this.fnoSymbols,
+                slugs: Object.fromEntries(this.dynamicSlugMap.entries()),
+                lots: Object.fromEntries(this._dynamicLotMap.entries()),
+                missCounts: this._fnoMissCounts || {},
+                updatedAt: this._lastFnoSync || Date.now()
+            }));
+        } catch (e) {}
+    }
+
+    _removeDeadFnoSymbol(symbol) {
+        const up = (symbol || '').toUpperCase().trim();
+        if (!up) return;
+        const idx = this.fnoSymbols.indexOf(up);
+        if (idx !== -1) {
+            this.fnoSymbols.splice(idx, 1);
+            this._saveDynamicFnoCache();
+        }
+    }
+
+    async syncDynamicFnoSymbols(force = false) {
+        const TTL = 6 * 3600 * 1000;
+        if (!force && this._lastFnoSync && (Date.now() - this._lastFnoSync < TTL)) {
+            return this.fnoSymbols;
+        }
+        if (this._fnoSyncPromise) return this._fnoSyncPromise;
+
+        this._fnoSyncPromise = (async () => {
+            try {
+                const gainEp = '/v1/api/stocks_fo_data/v1/live-aggregations/explore/market_trends/instrument/STOCKS?exchange=NSE&interval=ONE_DAY&limit=300&marketTrendFactor=PRICE&type=GAINERS';
+                const loseEp = '/v1/api/stocks_fo_data/v1/live-aggregations/explore/market_trends/instrument/STOCKS?exchange=NSE&interval=ONE_DAY&limit=300&marketTrendFactor=PRICE&type=LOSERS';
+                const [g, l] = await Promise.all([
+                    this._fetchGroww(gainEp).catch(() => null),
+                    this._fetchGroww(loseEp).catch(() => null)
+                ]);
+
+                const items = [...(g?.companyDetailsList || []), ...(l?.companyDetailsList || [])];
+                if (items.length < 100) return this.fnoSymbols;
+
+                const liveStocks = new Map();
+                const liveSlugsToSym = new Map();
+                items.forEach(item => {
+                    const sym = (item.identifier || item.symbol || '').toUpperCase().trim();
+                    if (!sym || sym === 'NIFTY 50' || sym === 'NIFTY BANK') return;
+                    liveStocks.set(sym, item.searchId || '');
+                    if (item.searchId) {
+                        this.dynamicSlugMap.set(sym, item.searchId);
+                        liveSlugsToSym.set(item.searchId, sym);
+                    }
+                });
+
+                const indices = new Set(['NIFTY', 'BANKNIFTY', 'FINNIFTY', 'MIDCPNIFTY', 'NIFTYNXT50']);
+                const staticMap = typeof this.getGrowwMap === 'function' ? this.getGrowwMap() : {};
+                const nextSet = new Set(this.fnoSymbols);
+
+                // 1. Add any newly discovered active F&O symbols
+                for (const sym of liveStocks.keys()) {
+                    nextSet.add(sym);
+                    this._fnoMissCounts[sym] = 0;
+                }
+
+                // 2. Remove renamed/deprecated symbols (same slug replaced by new symbol, or absent 3+ syncs)
+                for (const sym of [...nextSet]) {
+                    if (indices.has(sym) || liveStocks.has(sym)) {
+                        this._fnoMissCounts[sym] = 0;
+                        continue;
+                    }
+                    const knownSlug = this.dynamicSlugMap.get(sym) || staticMap[sym]?.slug;
+                    if (knownSlug && liveSlugsToSym.has(knownSlug) && liveSlugsToSym.get(knownSlug) !== sym) {
+                        // Symbol was renamed (e.g., ICICIPRULI -> ICICILIFE)
+                        nextSet.delete(sym);
+                        delete this._fnoMissCounts[sym];
+                        continue;
+                    }
+                    this._fnoMissCounts[sym] = (this._fnoMissCounts[sym] || 0) + 1;
+                    if (this._fnoMissCounts[sym] >= 3) {
+                        nextSet.delete(sym);
+                        delete this._fnoMissCounts[sym];
+                    }
+                }
+
+                this.fnoSymbols = [...nextSet].sort();
+                this._lastFnoSync = Date.now();
+                this._saveDynamicFnoCache();
+            } catch (e) {
+            } finally {
+                this._fnoSyncPromise = null;
+            }
+            return this.fnoSymbols;
+        })();
+
+        return this._fnoSyncPromise;
     }
 
     async checkProxy() {
@@ -716,7 +840,18 @@ class NSEApi {
             'HYUNDAI': { slug: 'hyundai-motor-india-ltd', type: 'STOCKS' },
             'ICICIBANK': { slug: 'icici-bank-ltd', type: 'STOCKS' },
             'ICICIGI': { slug: 'icici-lombard-general-insurance-co-ltd', type: 'STOCKS' },
-            'ICICIPRULI': { slug: 'icici-prudential-life-insurance-company-ltd', type: 'STOCKS' },
+            'ICICILIFE': { slug: 'icici-prudential-life-insurance-company-ltd', type: 'STOCKS' },
+            'APARINDS': { slug: 'apar-industries-ltd', type: 'STOCKS' },
+            'ENRIN': { slug: 'siemens-energy-india-ltd', type: 'STOCKS' },
+            'ACUTAAS': { slug: 'ami-organics-ltd', type: 'STOCKS' },
+            'DATAPATTNS': { slug: 'data-patterns-india-ltd', type: 'STOCKS' },
+            'COROMANDEL': { slug: 'coromandel-international-ltd', type: 'STOCKS' },
+            'SYRMA': { slug: 'syrma-sgs-technology-ltd', type: 'STOCKS' },
+            'ANANDRATHI': { slug: 'anand-rathi-wealth-services-ltd', type: 'STOCKS' },
+            'KARURVYSYA': { slug: 'karur-vysya-bank-ltd', type: 'STOCKS' },
+            'CUB': { slug: 'city-union-bank-ltd', type: 'STOCKS' },
+            'UJJIVANSFB': { slug: 'ujjivan-small-finance-bank-ltd', type: 'STOCKS' },
+            'NAVINFLUOR': { slug: 'navin-fluorine-international-ltd', type: 'STOCKS' },
             'IDEA': { slug: 'vodafone-idea-ltd', type: 'STOCKS' },
             'IDFCFIRSTB': { slug: 'idfc-bank-ltd', type: 'STOCKS' },
             'IEX': { slug: 'indian-energy-exchange-ltd', type: 'STOCKS' },
@@ -1056,6 +1191,9 @@ class NSEApi {
 
     _getLotSize(symbol) {
         const up = symbol.toUpperCase();
+        if (this._dynamicLotMap && this._dynamicLotMap.has(up)) {
+            return this._dynamicLotMap.get(up);
+        }
         const mapping = {
             "360ONE": 500, "ABB": 125, "ABCAPITAL": 1550, "ADANIENSOL": 675, "ADANIENT": 309,
             "ADANIGREEN": 600, "ADANIPORTS": 475, "ADANIPOWER": 3550, "ALKEM": 125, "AMBER": 100,
@@ -1074,7 +1212,9 @@ class NSEApi {
             "GODREJCP": 500, "GODREJPROP": 325, "GRASIM": 250, "GVT&D": 125, "HAL": 150,
             "HAVELLS": 500, "HCLTECH": 400, "HDFCAMC": 300, "HDFCBANK": 650, "HDFCLIFE": 1100,
             "HEROMOTOCO": 150, "HINDALCO": 700, "HINDPETRO": 2025, "HINDUNILVR": 300, "HINDZINC": 1225,
-            "HYUNDAI": 275, "ICICIBANK": 700, "ICICIGI": 325, "ICICIPRULI": 925, "IDEA": 71475,
+            "HYUNDAI": 275, "ICICIBANK": 700, "ICICIGI": 325, "ICICILIFE": 925, "IDEA": 71475,
+            "APARINDS": 50, "ENRIN": 175, "ACUTAAS": 150, "DATAPATTNS": 125, "COROMANDEL": 300,
+            "SYRMA": 325, "ANANDRATHI": 250, "KARURVYSYA": 1550, "CUB": 2325, "UJJIVANSFB": 8000, "NAVINFLUOR": 75,
             "IDFCFIRSTB": 9275, "IEX": 4350, "INDHOTEL": 1000, "INDIANB": 1000, "INDIGO": 150,
             "INDUSINDBK": 700, "INDUSTOWER": 1700, "INFY": 400, "INOXWIND": 6400, "IOC": 4875,
             "IREDA": 4525, "IRFC": 5425, "ITC": 1725, "JINDALSTEL": 625, "JIOFIN": 2350,
@@ -1347,6 +1487,9 @@ class NSEApi {
         }
 
         const lotSize = d.optionChain?.aggregatedDetails?.lotSize || contracts[0]?.ce?.marketLot || contracts[0]?.pe?.marketLot || 0;
+        if (lotSize > 0 && this._dynamicLotMap) {
+            this._dynamicLotMap.set(symbol.toUpperCase(), lotSize);
+        }
 
         return {
             records: {

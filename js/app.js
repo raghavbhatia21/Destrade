@@ -5208,12 +5208,10 @@ const App = {
 
                     const isIndex = ['NIFTY', 'BANKNIFTY', 'FINNIFTY', 'MIDCPNIFTY'].some(idx => sym.includes(idx));
 
-                    const minOtmVal = parseFloat(document.getElementById('scanner-otm-min')?.value) || App.state.scannerOtmMin;
-                    const maxOtmVal = parseFloat(document.getElementById('scanner-otm-max')?.value) || App.state.scannerOtmMax;
-
-                    // Proportional scaling for indices (indices are less volatile than individual stocks)
-                    const finalMinOtm = isIndex ? Math.max(0.5, minOtmVal * 0.4) : minOtmVal;
-                    const finalMaxOtm = isIndex ? Math.max(1.5, maxOtmVal * 0.8) : maxOtmVal;
+                    const parsedMin = parseFloat(document.getElementById('scanner-otm-min')?.value);
+                    const parsedMax = parseFloat(document.getElementById('scanner-otm-max')?.value);
+                    const finalMinOtm = isNaN(parsedMin) ? App.state.scannerOtmMin : parsedMin;
+                    const finalMaxOtm = isNaN(parsedMax) ? App.state.scannerOtmMax : parsedMax;
 
                     const ceMinDist = 1 + (finalMinOtm / 100);
                     const ceMaxDist = 1 + (finalMaxOtm / 100);
